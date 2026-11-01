@@ -2,6 +2,9 @@ rebuild:
   steps:
     - trigger_services:
         project: system:systemd
+        package: particleos-arch
+    - trigger_services:
+        project: system:systemd
         package: particleos-debian
     - trigger_services:
         project: system:systemd
@@ -10,6 +13,15 @@ rebuild:
         project: system:systemd
         package: particleos-fedora
     - trigger_services:
+        project: system:systemd
+        package: particleos-ubuntu
+    - trigger_services:
+        project: system:systemd
+        package: particleos-ubuntu-arm
+    - trigger_services:
+        project: system:systemd:stable
+        package: particleos-arch
+    - trigger_services:
         project: system:systemd:stable
         package: particleos-debian
     - trigger_services:
@@ -18,6 +30,12 @@ rebuild:
     - trigger_services:
         project: system:systemd:stable
         package: particleos-fedora
+    - trigger_services:
+        project: system:systemd:stable
+        package: particleos-ubuntu
+    - trigger_services:
+        project: system:systemd:stable
+        package: particleos-ubuntu-arm
   filters:
     event: push
     branches:
